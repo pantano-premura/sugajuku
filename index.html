@@ -88,7 +88,7 @@
     <header class="header-background shadow-md sticky top-0 z-50">
         <div class="bg-amber-800 bg-opacity-75">
             <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
-                <a href="#" class="text-xl sm:text-2xl font-bold text-white">須賀オンライン塾 <span class="text-amber-400">レガーレ</span></a>
+                <a href="#" id="logo-link" class="text-xl sm:text-2xl font-bold text-white hover:opacity-90 transition-opacity">須賀オンライン塾 <span class="text-amber-400">レガーレ</span></a>
                 <div id="main-nav" class="hidden md:flex space-x-8 items-center">
                     <a href="#" class="nav-link text-gray-200 pb-1 hover:text-white" data-tab="home">Home</a>
                     <a href="#" class="nav-link text-gray-200 pb-1 hover:text-white" data-tab="features">選ばれる理由</a>
@@ -135,6 +135,27 @@
                                 <i class="fas fa-phone-alt mr-2"></i>070-2215-0992
                             </a>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 友達紹介キャンペーンバナー -->
+            <section id="campaign-banner" class="bg-amber-50 border-y border-amber-200 py-8">
+                <div class="container mx-auto px-6">
+                    <div class="bg-white rounded-xl shadow-md border border-amber-200 p-6 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
+                        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-gift fa-lg"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">お友達紹介キャンペーン実施中</span>
+                                <h2 class="text-lg md:text-xl font-bold text-gray-800">ご紹介で、お互いに授業2回分を追加無料！</h2>
+                                <p class="text-sm text-gray-600 mt-1">通常の無料体験（2回）に加え、ご紹介者様・ご友人様それぞれにさらに2回ずつ無料で受講いただけます。</p>
+                            </div>
+                        </div>
+                        <button type="button" class="open-campaign-modal-button bg-amber-500 text-white font-bold py-3 px-6 rounded-full hover:bg-amber-600 transition-colors whitespace-nowrap shadow-sm">
+                            詳しく見る <i class="fas fa-chevron-right ml-1 text-sm"></i>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -208,7 +229,7 @@
                         </div>
                         <div class="flex flex-col md:flex-row-reverse items-center gap-8">
                             <div class="md:w-1/2">
-                                <img src="jugyo.png" alt="完全1対1のオンライン個別指導の様子" class="rounded-lg shadow-lg">
+                                <img src="jugyo.jpeg" alt="完全1対1のオンライン個別指導の様子" class="rounded-lg shadow-lg">
                             </div>
                             <div class="md:w-1/2">
                                 <span class="font-bold text-cyan-600">REASON 02</span>
@@ -505,6 +526,7 @@
         </div>
     </footer>
 
+    <!-- お問い合わせモーダル -->
     <div id="contact-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
         <div class="bg-white rounded-lg shadow-2xl p-8 max-w-sm w-full relative">
             <button id="close-modal-button" class="absolute top-2 right-3 text-gray-500 hover:text-gray-800 text-3xl font-bold" aria-label="閉じる">&times;</button>
@@ -521,6 +543,52 @@
                     <i class="fab fa-line mr-2"></i>LINEで問い合わせる
                 </a>
             </div>
+        </div>
+    </div>
+
+    <!-- お友達紹介キャンペーン詳細モーダル -->
+    <div id="campaign-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-6 sm:p-8 max-w-lg w-full relative max-h-[90vh] overflow-y-auto">
+            <button id="close-campaign-modal-button" class="absolute top-3 right-4 text-gray-500 hover:text-gray-800 text-3xl font-bold leading-none" aria-label="閉じる">&times;</button>
+
+            <div class="text-center mb-6">
+                <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    <i class="fas fa-gift mr-1"></i>お友達紹介特典
+                </span>
+                <h3 class="text-2xl font-bold text-gray-800">お友達紹介キャンペーン</h3>
+                <p class="text-sm text-gray-600 mt-2">
+                    ご友人をご紹介いただくと、通常の無料体験（2回）に加えて、<br class="hidden sm:inline">お互いにさらに2回ずつ授業が無料になります！
+                </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div class="bg-cyan-50 border border-cyan-200 rounded-lg p-4">
+                    <p class="text-xs font-bold text-cyan-700 mb-1">ご紹介されたご友人様</p>
+                    <p class="text-gray-800 font-bold text-base">
+                        通常の無料体験 2回 ＋ <span class="text-amber-600 text-lg">さらに2回追加</span>
+                    </p>
+                    <p class="text-xs text-gray-600 mt-1">合計4回分の授業を無料でお試しいただけます。</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <p class="text-xs font-bold text-amber-800 mb-1">ご紹介してくださった方</p>
+                    <p class="text-gray-800 font-bold text-base">
+                        授業 <span class="text-amber-600 text-lg">2回分を追加無料</span>
+                    </p>
+                    <p class="text-xs text-gray-600 mt-1">いつもの授業に2回分の無料枠をプレゼントいたします。</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4 mb-6 text-sm text-gray-700">
+                <p class="font-bold text-gray-800 mb-1"><i class="fas fa-check-circle text-cyan-600 mr-1"></i>ご利用方法</p>
+                <p class="leading-relaxed">
+                    無料体験のお申し込み時に、<strong>「お友達紹介キャンペーンを見た」</strong>ことと<strong>ご紹介者様のお名前</strong>をお伝えください。
+                </p>
+                <p class="text-xs text-gray-500 mt-2">※詳しい適用条件などは、お問い合わせ時にお気軽にご確認ください。</p>
+            </div>
+
+            <button type="button" id="campaign-to-contact-button" class="w-full bg-amber-500 text-white font-bold py-3.5 px-6 rounded-full hover:bg-amber-600 transition-colors shadow-md text-base">
+                <i class="fas fa-paper-plane mr-2"></i>お問い合わせ・お申し込みへ進む
+            </button>
         </div>
     </div>
 
@@ -546,11 +614,12 @@
             const mobileTabs = document.querySelectorAll('.nav-link-mobile');
             const contents = document.querySelectorAll('.tab-content');
             const mobileMenu = document.getElementById('mobile-menu');
+            const logoLink = document.getElementById('logo-link');
 
             function showTab(tabName) {
                 contents.forEach(content => content.classList.add('hidden'));
                 tabs.forEach(tab => tab.classList.remove('tab-active'));
-                mobileTabs.forEach(tab => tab.classList.remove('font-bold', 'bg-cyan-100'));
+                mobileTabs.forEach(tab => tab.classList.remove('font-bold', 'bg-gray-700'));
                 document.getElementById(`tab-content-${tabName}`)?.classList.remove('hidden');
                 const activeDesktopTab = document.querySelector(`.nav-link[data-tab="${tabName}"]`);
                 if (activeDesktopTab) activeDesktopTab.classList.add('tab-active');
@@ -558,10 +627,20 @@
                 if (activeMobileTab) activeMobileTab.classList.add('font-bold', 'bg-gray-700');
             }
 
+            if (logoLink) {
+                logoLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    showTab('home');
+                    mobileMenu.classList.add('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
             tabs.forEach(tab => {
                 tab.addEventListener('click', function (e) {
                     e.preventDefault();
                     showTab(this.dataset.tab);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             });
 
@@ -570,6 +649,7 @@
                     e.preventDefault();
                     showTab(this.dataset.tab);
                     mobileMenu.classList.add('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             });
 
@@ -604,6 +684,7 @@
                 });
             });
 
+            // お問い合わせモーダル
             const modal = document.getElementById('contact-modal');
             const openModalButtons = document.querySelectorAll('.open-modal-button');
             const closeModalButton = document.getElementById('close-modal-button');
@@ -623,6 +704,34 @@
                 if (e.target === modal) {
                     modal.classList.add('hidden');
                 }
+            });
+
+            // お友達紹介キャンペーンモーダル
+            const campaignModal = document.getElementById('campaign-modal');
+            const openCampaignModalButtons = document.querySelectorAll('.open-campaign-modal-button');
+            const closeCampaignModalButton = document.getElementById('close-campaign-modal-button');
+            const campaignToContactButton = document.getElementById('campaign-to-contact-button');
+
+            openCampaignModalButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    campaignModal.classList.remove('hidden');
+                });
+            });
+
+            closeCampaignModalButton.addEventListener('click', () => {
+                campaignModal.classList.add('hidden');
+            });
+
+            campaignModal.addEventListener('click', (e) => {
+                if (e.target === campaignModal) {
+                    campaignModal.classList.add('hidden');
+                }
+            });
+
+            campaignToContactButton.addEventListener('click', () => {
+                campaignModal.classList.add('hidden');
+                modal.classList.remove('hidden');
             });
         });
     </script>
